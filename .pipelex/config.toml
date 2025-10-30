@@ -1,0 +1,11 @@
+# Pipelex Configuration
+
+[pipelex]
+version = "0.14.3"
+
+[inference]
+default_provider = "google"
+default_model = "gemini-1.5-flash"
+
+[logging]
+level = "INFO"

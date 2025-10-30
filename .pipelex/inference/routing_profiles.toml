@@ -1,0 +1,10 @@
+# Pipelex Routing Profiles Configuration
+
+[default]
+provider = "google"
+model = "gemini-1.5-flash"
+
+[google_gemini]
+provider = "google"
+model = "gemini-1.5-flash"
+api_key_env = "GEMINI_API_KEY"

@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # TRR Backend API
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: trr-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=development
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - TRR_API_KEY=${TRR_API_KEY:-dev-api-key-12345}
+      - REDIS_URL=redis://redis:6379
+    volumes:
+      - .:/app
+      - ./summaries:/app/summaries
+    depends_on:
+      - redis
+    networks:
+      - trr-network
+    restart: unless-stopped
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Redis for session storage and caching
+  redis:
+    image: redis:7-alpine
+    container_name: trr-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - trr-network
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+  # Next.js Frontend (placeholder - will be connected from your repo)
+  # Uncomment when you add your frontend
+  # frontend:
+  #   image: your-nextjs-frontend:latest
+  #   container_name: trr-frontend
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     - NEXT_PUBLIC_API_URL=http://backend:8000
+  #     - NEXT_PUBLIC_WS_URL=ws://backend:8000
+  #   depends_on:
+  #     - backend
+  #   networks:
+  #     - trr-network
+  #   restart: unless-stopped
+
+networks:
+  trr-network:
+    driver: bridge
+
+volumes:
+  redis-data:

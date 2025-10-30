@@ -1,0 +1,19 @@
+[tool.poetry]
+name = "trr"
+version = "0.1.0"
+description = "Temporal Relationship Renderer - Gemini Live + Pipelex"
+authors = ["Your Name"]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+google-generativeai = "*"
+SpeechRecognition = "*"
+pyttsx3 = "*"
+opencv-python = "*"
+schedule = "*"
+pytz = "*"
+pipelex = "*"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
